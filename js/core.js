@@ -74,7 +74,7 @@ var G = (function () {
     });
     toc.innerHTML = out + '</ol>';
     bar.innerHTML = '<button type="button" class="nav-b" id="prev">' + icon('<path d="M15 5l-7 7 7 7"/>') + '<span class="nav-l"></span></button>' +
-      '<div class="prog"' + aria('Napredak', 'Прогресс') + ' role="img"><i></i></div>' +
+      '<div class="prog"' + aria('Napredak', 'Прогресс') + ' role="img"><i style="transform:scaleX(0)"></i></div>' +
       '<span class="count"></span><button type="button" class="nav-b next" id="next"><span class="nav-l"></span>' + icon('<path d="M9 5l7 7-7 7"/>') + '</button>';
     $('#prev').addEventListener('click', function () { go(current - 1); });
     $('#next').addEventListener('click', function () { go(current + 1); });
