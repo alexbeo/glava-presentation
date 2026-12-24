@@ -1,14 +1,28 @@
-# Glava — prezentacija
+# Glava: interaktivna prezentacija
 
-Statična stranica sa prezentacijom proizvoda Glava, organizera sa AI-jem za advokatske kancelarije u Srbiji. Objavljuje se preko GitHub Pages iz grane `main`.
+Stranica za advokatske kancelarije: jedan izmišljen predmet od sudskog akta do računa, svakodnevni rad, spisak funkcija, plan razvoja i poređenje sa drugim programima. Srpski (latinica) i ruski.
 
-- `index.html`, `style.css`, `app.js` — stranica, bez koraka izgradnje;
-- `img/` — snimci ekrana iz demo instalacije sa izmišljenim podacima.
+Adresa: https://alexbeo.github.io/glava-presentation/ (jezik: `?lang=sr` ili `?lang=ru`)
 
-Tabela poređenja i izvori nalaze se u `app.js` (nizovi `ROWS` i `SOURCES`); stanje na dan 07.11.2026.
+Statična stranica bez koraka izgradnje i bez spoljnih biblioteka.
+
+| Datoteka | Sadržaj |
+| --- | --- |
+| `js/rules.js`, `js/calc.js` | pravila rokova, praznici, tarifa, takse i obračun, preneti iz programa |
+| `js/core.js` | slajdovi, navigacija, dva jezika |
+| `js/path.js` | naslovna i put jednog predmeta (slajdovi 1–7) |
+| `js/office.js` | Danas, skener, pravna baza, poverljivost, dnevnik |
+| `js/features.js` | sve funkcije i plan razvoja |
+| `js/compare.js` | poređenje po javnim izvorima, stanje na dan 24.12.2026. |
+| `js/start.js` | granice, kontakt, pokretanje |
+| `og/card.html` | izvor slike za deljenje `img/og.png` (1200×630) |
+
+Tekst se piše u parovima `T('srpski', 'ruski')`; oba jezika su u stranici, a CSS prikazuje izabrani.
 
 Lokalni pregled:
 
 ```bash
-python3 -m http.server 8020
+python3 -m http.server 8793 --bind 127.0.0.1
 ```
+
+Fontovi Literata, IBM Plex Sans i IBM Plex Mono su pod licencom SIL Open Font License; tekstovi licenci su u `fonts/`.
