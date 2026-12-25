@@ -5,7 +5,7 @@ var GLAVA_RULES = {"rules": [
 ["zpp_zalba_presuda_menicni","zpp","ZPP","čl. 367",8,1,"Žalba protiv presude u meničnom i čekovnom sporu","Жалоба на решение суда в вексельном и чековом споре"],
 ["zpp_odgovor_na_zalbu","zpp","ZPP","čl. 380",15,1,"Odgovor na žalbu","Ответ на жалобу"],
 ["zpp_odgovor_na_zalbu_menicni","zpp","ZPP","čl. 380",8,1,"Odgovor na žalbu u meničnom i čekovnom sporu","Ответ на жалобу в вексельном и чековом споре"],
-["zpp_odgovor_na_zalbu_mala_vrednost","zpp","ZPP","čl. 479 st. 5",8,0,"Odgovor na žalbu u sporu male vrednosti","Ответ на жалобу в споре с малой суммой иска"],
+["zpp_odgovor_na_zalbu_mala_vrednost","zpp","ZPP","čl. 479 st. 5",8,0,"Odgovor na žalbu u sporu male vrednosti","Ответ на жалобу в споре малой стоимости"],
 ["zpp_zalba_resenje","zpp","ZPP","čl. 399–402",15,0,"Žalba protiv rešenja","Жалоба на определение"],
 ["zpp_revizija","zpp","ZPP","čl. 403",30,0,"Revizija","Ревизия"],
 ["zpp_ponavljanje","zpp","ZPP","čl. 428",60,0,"Predlog za ponavljanje postupka","Заявление о возобновлении производства"],

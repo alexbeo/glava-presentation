@@ -7,7 +7,6 @@
   /* [id, sr, ru, objašnjenje sr, objašnjenje ru] */
   var PLAN = [
     { k: 'soon', n: ['Uskoro', 'Скоро'], s: ['Ono što kancelariji treba u prvoj nedelji rada', 'То, что нужно канцелярии в первую неделю работы'], items: [
-      ['uvoz', 'Uvoz predmeta i stranaka iz Excel-a', 'Импорт дел и сторон из Excel', 'Sa pregledom pre upisa i mogućnošću da se ceo uvoz poništi.', 'С просмотром до записи и возможностью отменить весь импорт.'],
       ['ishod', 'Ishod ročišta', 'Исход заседания', 'Jednim unosom upisujete šta je bilo, sledeći datum i stavku troškovnika.', 'Одной записью вносятся итог, следующая дата и строка расходов.'],
       ['sudovi', 'Promena suda za više predmeta odjednom', 'Смена суда сразу для многих дел', 'Za slučaj kada se nadležnost sudova promeni.', 'На случай, когда меняется подсудность.'],
       ['veze', 'Povezani predmeti', 'Связанные дела', 'Parnica i izvršenje ili više sporova istog klijenta, jedan pored drugog.', 'Иск и исполнение или несколько споров одного клиента рядом.'],
@@ -49,6 +48,7 @@
       ['Upisnik stranaka', 'Реестр сторон', 'Fizička i pravna lica, sa svim predmetima u kojima se pojavljuju.', 'Физические и юридические лица со всеми делами, где они встречаются.'],
       ['Provera sukoba interesa', 'Проверка конфликта интересов', 'Po imenu, JMBG-u, PIB-u i matičnom broju, u oba pisma i u većini padeža.', 'По имени, JMBG, PIB и матичному номеру, в обеих письменностях и в большинстве падежей.'],
       ['Delovodnik', 'Деловодник', 'Primljena i poslata pismena po rednom broju, sa advokatom i ranijim brojem iz stare knjige.', 'Входящие и исходящие документы по порядку, с адвокатом и прежним номером из старой книги.'],
+      ['Uvoz predmeta iz Excel-a', 'Импорт дел из Excel', 'Predmeti i stranke iz našeg obrasca, sa proverom i pregledom pre upisa. Uvoz možete da poništite sedam dana; ostaju predmeti na kojima se već radilo.', 'Дела и стороны из нашего образца, с проверкой и просмотром до записи. Импорт можно отменить в течение семи дней; дела, с которыми уже работали, останутся.'],
       ['Instance', 'Инстанции', 'Novi sud i novi broj, a stari ostaju u istoriji i u pretrazi.', 'Новый суд и новый номер, а старые остаются в истории и в поиске.'],
       ['Mirovanje i zatvaranje', 'Приостановка и закрытие', 'Pre zatvaranja program pokazuje otvorene rokove, račune i nefakturisan rad.', 'Перед закрытием программа показывает открытые сроки, счета и невыставленную работу.'],
       ['Predmet vidi samo tim', 'Дело видит только команда', 'Vide ga tim i vlasnik kancelarije. Ostali ne vide ni naziv.', 'Его видят команда и владелец канцелярии. Остальные не видят даже названия.']
@@ -57,7 +57,7 @@
       ['Kalkulator rokova', 'Калькулятор сроков', '33 pravila iz ZPP, ZKP, ZUP, ZUS i ZIO, sa praznicima i načinima dostavljanja.', '33 правила из ZPP, ZKP, ZUP, ZUS и ZIO, с праздниками и способами вручения.'],
       ['Protokol obračuna', 'Протокол расчёта', 'Svaki korak piše uz rok, sa članom zakona.', 'Каждый шаг записан рядом со сроком, со статьёй закона.'],
       ['Ročišta i zadaci', 'Заседания и задачи', 'Upozorenje kada se dva vaša ročišta preklapaju.', 'Предупреждение, если два ваших заседания пересекаются.'],
-      ['Rok pre ročišta', 'Срок до заседания', 'Najkasnije N dana pre ročišta: datum se računa unazad.', 'Не позднее N дней до заседания: дата считается назад.'],
+      ['Rok pre ročišta', 'Срок до заседания', 'Kada poziv suda traži nešto najkasnije N dana pre ročišta, datum se računa unazad.', 'Когда вызов суда требует чего-то не позднее N дней до заседания, дата считается назад.'],
       ['Upozorenje na spor male vrednosti', 'Предупреждение о споре малой стоимости', 'Ako vrednost spora ukazuje na kraći rok, program to pokazuje. Rok ne menja sam.', 'Если цена иска указывает на более короткий срок, программа об этом говорит. Сам срок она не меняет.'],
       ['Podsetnici i jutarnji mejl', 'Напоминания и утреннее письмо', 'Podsetnik ide odgovornom licu i vodećem advokatu predmeta.', 'Напоминание получают ответственный и ведущий адвокат дела.'],
       ['Kalendar u telefonu', 'Календарь в телефоне', 'Pretplata za Google, Apple ili Outlook kalendar.', 'Подписка для календаря Google, Apple или Outlook.']
@@ -104,7 +104,8 @@
     ]]
   ];
 
-  var wants = (G.store('wants') || '').split(',').filter(Boolean), hooks = [];
+  var KEYS = PLAN.reduce(function (o, c) { return o.concat(c.items.map(function (i) { return i[0]; })); }, []);
+  var wants = (G.store('wants') || '').split(',').filter(function (k) { return KEYS.indexOf(k) >= 0; }), hooks = [];
   window.GlavaPlan = {
     all: PLAN,
     chosen: function () { var o = []; PLAN.forEach(function (c) { c.items.forEach(function (i) { if (wants.indexOf(i[0]) >= 0) o.push(i); }); }); return o; },

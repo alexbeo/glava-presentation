@@ -52,14 +52,14 @@ var G = (function () {
   }
 
   function group(sr, ru) { groups.push({ sr: sr, ru: ru, at: slides.length }); }
-  /* o: id, nav[2], title[2], lead[2], body, notes[[sr,ru]], step, init(el) */
+  /* o: id, nav[2], when[2], title[2], lead[2], body, notes[[sr,ru]], step, init(el) */
   function slide(o) { slides.push(o); }
 
   function build() {
     slides.forEach(function (o, i) {
       var s = document.createElement('section');
       s.className = 'slide' + (o.cls ? ' ' + o.cls : ''); s.id = 's-' + o.id; s.hidden = true; s.setAttribute('aria-labelledby', 'h-' + o.id);
-      s.innerHTML = (o.title ? '<header class="s-head">' + (o.step ? path(o.step) : '') + '<h2 id="h-' + o.id + '" tabindex="-1">' + T(o.title[0], o.title[1]) + '</h2>' +
+      s.innerHTML = (o.title ? '<header class="s-head">' + (o.step ? path(o.step) : '') + (o.when ? '<p class="when">' + T(o.when[0], o.when[1]) + '</p>' : '') + '<h2 id="h-' + o.id + '" tabindex="-1">' + T(o.title[0], o.title[1]) + '</h2>' +
         (o.lead ? '<p class="lead">' + T(o.lead[0], o.lead[1]) + '</p>' : '') + '</header>' : '') +
         '<div class="s-body">' + o.body + '</div>' +
         (o.notes ? '<ul class="s-notes">' + o.notes.map(function (n) { return '<li>' + T(n[0], n[1]) + '</li>'; }).join('') + '</ul>' : '');

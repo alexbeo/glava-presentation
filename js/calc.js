@@ -75,6 +75,13 @@ var GlavaCalc = (function (R) {
       nominal: nominal, reasons: info.reasons, due: due, warnings: dayInfo(due).warnings };
   }
 
+  /* najkasnije N dana pre ročišta: neradan dan se pomera na prethodni radni */
+  function beforeHearing(hearing, days) {
+    var nominal = add(hearing, -days), info = dayInfo(nominal), due = nominal;
+    while (!dayInfo(due).working) due = add(due, -1);
+    return { nominal: nominal, reasons: info.reasons, due: due };
+  }
+
   /* tarifa: poeni po vrednosti spora */
   function scalePoints(valuePoints) {
     var T = R.tariff, top = T.value_bands[T.value_bands.length - 1], i;
@@ -103,6 +110,6 @@ var GlavaCalc = (function (R) {
     return Math.round(base * Number(F.multipliers[doc]) * 100) / 100;
   }
   return { d: d, add: add, iso: iso, parse: parse, easter: easter, dayInfo: dayInfo, rule: rule, ways: ways,
-    deadline: deadline, scalePoints: scalePoints, action: action, courtFee: courtFee, rules: R.rules, holidays: R.holidays };
+    deadline: deadline, beforeHearing: beforeHearing, scalePoints: scalePoints, action: action, courtFee: courtFee, rules: R.rules, holidays: R.holidays };
 })(typeof GLAVA_RULES !== 'undefined' ? GLAVA_RULES : require('./rules.js'));
 if (typeof module !== 'undefined') module.exports = GlavaCalc;

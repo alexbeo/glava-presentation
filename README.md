@@ -1,6 +1,6 @@
 # Glava: interaktivna prezentacija
 
-Stranica za advokatske kancelarije: jedan izmišljen predmet od sudskog akta do računa, svakodnevni rad, spisak funkcija, plan razvoja i poređenje sa drugim programima. Srpski (latinica) i ruski.
+Stranica za advokatske kancelarije: jedan izmišljen predmet od tužbe do zatvaranja, redom kojim parnica teče, svakodnevni rad, spisak funkcija, plan razvoja i poređenje sa drugim programima. Srpski (latinica) i ruski.
 
 Adresa: https://alexbeo.github.io/glava-presentation/ (jezik: `?lang=sr` ili `?lang=ru`)
 
@@ -10,7 +10,7 @@ Statična stranica bez koraka izgradnje i bez spoljnih biblioteka.
 | --- | --- |
 | `js/rules.js`, `js/calc.js` | pravila rokova, praznici, tarifa, takse i obračun, preneti iz programa |
 | `js/core.js` | slajdovi, navigacija, dva jezika |
-| `js/path.js` | naslovna i put jednog predmeta (slajdovi 1–7) |
+| `js/path.js` | naslovna i put jednog predmeta (koraci 1–10) |
 | `js/office.js` | Danas, skener, pravna baza, poverljivost, dnevnik |
 | `js/features.js` | sve funkcije i plan razvoja |
 | `js/compare.js` | poređenje po javnim izvorima, stanje na dan 24.12.2026. |
